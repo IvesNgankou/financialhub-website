@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ============================================
+     MODE CLAIR
+     ============================================ */
+  :root {
+    --primary: #3D6485;
+    --primary-hover: #335776;
+    --primary-dark: #2B5170;
+    --secondary-blue: #2A4E6D;
+    --deep-blue: #274C6A;
+    --navy: #234562;
+
+    --background: #FFFFFF;
+    --background-secondary: #F8FAFC;
+    --card-background: #FFFFFF;
+
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+
+    --border: #D6DEE7;
+
+    --success: #16C784;
+    --warning: #F59E0B;
+    --error: #EF4444;
+  }
+
+  /* ============================================
+     MODE SOMBRE
+     ============================================ */
+  .dark {
+    --primary: #3D6485;
+    --primary-hover: #4B7AA3;
+    --primary-dark: #2B5170;
+
+    --background: #0F172A;
+    --background-secondary: #162233;
+    --card-background: #162233;
+
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+
+    --border: #334155;
+
+    --success: #16C784;
+    --warning: #F59E0B;
+    --error: #EF4444;
+  }
+
+  /* ============================================
+     STYLES DE BASE
+     ============================================ */
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: white;
+  }
+}
+
+/* ============================================
+   UTILITAIRES
+   ============================================ */
+
+/* Texte sans dégradé (juste une couleur) */
+.text-primary {
+  color: var(--primary);
+}
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+/* Pas de gradient, juste un fond uni */
+.bg-primary {
+  background-color: var(--primary);
+}
+.bg-primary-hover:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Bouton principal (sans dégradé) */
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Bouton secondaire (outline) */
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid var(--primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Cartes */
+.card-premium {
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(61, 100, 133, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+.card-premium:hover {
+  box-shadow: 0 8px 30px rgba(61, 100, 133, 0.12);
+}
+
+/* Ombres */
+.shadow-soft {
+  box-shadow: 0 4px 12px rgba(61, 100, 133, 0.08);
+}
+.shadow-medium {
+  box-shadow: 0 8px 30px rgba(61, 100, 133, 0.12);
+}
+.shadow-hard {
+  box-shadow: 0 20px 50px rgba(61, 100, 133, 0.15);
+}
+
+/* Glassmorphism léger */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.dark .glass-effect {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+/* Défilement infini du bandeau de logos */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+/* Défilement infini du bandeau de logos */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
