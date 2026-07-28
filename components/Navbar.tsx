@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useTheme } from 'next-themes'
+import { useTheme } from '@/components/providers/ThemeProvider'
 import { Search, Sun, Moon, Globe, Menu, X } from 'lucide-react'
 import { LogoIcon } from './shared/Logo'
 
 export function Navbar() {
-  const { theme, setTheme } = useTheme()
+  const { theme, toggleTheme } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
 
@@ -45,7 +45,7 @@ export function Navbar() {
 
           {/* Thème */}
           <button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={toggleTheme}
             className="p-2 rounded-full hover:bg-[#F8FAFC] dark:hover:bg-[#162233] text-[#6B7280] dark:text-[#CBD5E1] transition-colors"
           >
             {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
