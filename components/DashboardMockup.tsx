@@ -1,4 +1,6 @@
-const COLORS = ['#3D6485', '#2A4E6D', '#274C6A', '#16C784', '#F59E0B']
+'use client'
+
+import { LineChart, Line, ResponsiveContainer } from 'recharts'
 
 const lineData = [
   { name: 'Jan', value: 4000 },
@@ -9,5 +11,14 @@ const lineData = [
   { name: 'Juin', value: 8230 },
 ]
 
-// Dans le graphique :
-<Line type="monotone" dataKey="value" stroke="#3D6485" strokeWidth={2} dot={false} />
+export function DashboardMockup() {
+  return (
+    <div className="w-full h-40">
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={lineData}>
+          <Line type="monotone" dataKey="value" stroke="#3D6485" strokeWidth={2} dot={false} />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  )
+}
