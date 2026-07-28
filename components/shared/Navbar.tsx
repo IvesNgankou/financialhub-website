@@ -25,7 +25,6 @@ export function Navbar() {
   const navLinks = [
     { href: '/', label: t('home') },
     { href: '/features', label: t('features') },
-    // { href: '/pricing', label: t('pricing') },
     { href: '/testimonials', label: t('testimonials') },
     { href: '/faq', label: t('faq') },
     { href: '/contact', label: t('contact') },

@@ -16,7 +16,7 @@ Future<void> main() async {
 // par :
   await SupabaseService.instance.initialize(
     url: const String.fromEnvironment('SUPABASE_URL',
-        defaultValue: 'https://mhrrwrhqvanqzrmzcwih.supabase.co/rest/v1/'),
+        defaultValue: 'https://mhrrwrhqvanqzrmzcwih.supabase.co'),
     anonKey: const String.fromEnvironment('SUPABASE_ANON_KEY',
         defaultValue:
             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ocnJ3cmhxdmFucXpybXpjd2loIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwMDE0MjcsImV4cCI6MjA5ODU3NzQyN30.3FpPQkVL2Zl0HG6yU7vZsjrjlq3zsprkXGxeMv1BHZg'),
