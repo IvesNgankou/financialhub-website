@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslation } from '@/components/providers/TranslationProvider';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 
 interface TranslateProps {
   children: string;
