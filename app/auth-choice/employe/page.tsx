@@ -2,13 +2,11 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { User } from 'lucide-react';
+import { User, ArrowLeft, ChevronRight } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/LogoIcon';
 import { WizardProgress } from '@/components/auth/WizardProgress';
 
-const APP_LOGIN_URL =
-  process.env.NEXT_PUBLIC_APP_LOGIN_URL || 'https://app.financialhub.com/login';
-
+const APP_LOGIN_URL = process.env.NEXT_PUBLIC_APP_LOGIN_URL || 'https://app.financialhub.com/login'
 export default function AuthChoiceEmployePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -115,20 +113,22 @@ export default function AuthChoiceEmployePage() {
               </div>
 
               {/* Boutons de navigation */}
-              <div className="flex items-center justify-between gap-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() => router.push('/')}
-                  className="px-4 py-2 text-sm font-medium text-[#6B7280] dark:text-[#CBD5E1] hover:text-[#3D6485] transition-colors"
-                >
-                  ← Accueil
-                </button>
+              <div className="flex items-center justify-between gap-3 pt-6 border-t border-[#D6DEE7] dark:border-[#334155] mt-6">
+              <button
+                type="button"
+                onClick={() => router.push('/auth-choice')}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[#D6DEE7] dark:border-[#334155] text-[#6B7280] dark:text-[#CBD5E1] hover:border-[#3D6485] hover:text-[#3D6485] hover:bg-[#3D6485]/5 transition-colors shadow-soft"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Précédent
+              </button>
                 <button
                   type="submit"
                   disabled={!isValid || loading}
                   className="flex items-center gap-2 px-6 py-2.5 text-sm font-medium bg-[#3D6485] text-white rounded-lg hover:bg-[#335776] transition-colors shadow-soft disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? 'Chargement...' : 'Accéder à l\'application →'}
+                  {loading ? 'Chargement...' : 'Accéder à l\'application'}
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </form>

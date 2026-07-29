@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   ChevronDown, Search, Building2, Users, Wallet, Shield, 
-  Bell, FileText, LayoutDashboard, CreditCard, Sparkles 
+  Bell, FileText, LayoutDashboard, CreditCard
 } from 'lucide-react'
 
 // Structure des catégories de FAQ basée sur la documentation FinancialHub
@@ -176,7 +176,7 @@ const faqCategories = [
   },
   {
     id: 'technique',
-    icon: <Sparkles className="h-5 w-5" />,
+    icon: <FileText className="h-5 w-5" />,
     label: 'Aspects techniques',
     questions: [
       {

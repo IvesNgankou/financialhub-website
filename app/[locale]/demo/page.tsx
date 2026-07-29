@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import { LogoIcon } from '@/components/ui/LogoIcon';
 import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -13,8 +14,7 @@ import {
   Copy,
   Check,
   ArrowLeft,
-  ArrowRight,
-  Sparkles,
+  ArrowRight
 } from 'lucide-react'
 
 const APP_LOGIN_URL = process.env.NEXT_PUBLIC_APP_LOGIN_URL || 'https://app.financialhub.com/login'
@@ -59,7 +59,7 @@ export default function DemoPage() {
           {/* En-tête */}
           <div className="mb-8 text-center">
             <Badge className="mb-4 inline-flex items-center gap-1.5 border-[#3D6485]/20 bg-[#3D6485]/10 text-[#3D6485]">
-              <Sparkles className="h-3.5 w-3.5" />
+              <LogoIcon size={40} />
               {t('eyebrow')}
             </Badge>
             <h1 className="mb-3 text-2xl font-bold leading-snug sm:text-3xl">

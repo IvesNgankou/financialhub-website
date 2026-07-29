@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight,  CreditCard } from 'lucide-react'
 
 export function FinalCTA() {
   return (
@@ -20,7 +20,7 @@ export function FinalCTA() {
           className="rounded-3xl bg-gradient-to-br from-[#6D5DF6]/10 to-[#00D4AA]/10 p-12 text-center shadow-hard backdrop-blur-sm"
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#6D5DF6]/10 px-3 py-1 text-sm text-[#6D5DF6]">
-            <Sparkles className="h-4 w-4" />
+            < CreditCard className="h-4 w-4" />
             Prêt à commencer
           </div>
           <h2 className="text-3xl font-bold md:text-4xl lg:text-5xl">

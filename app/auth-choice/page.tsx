@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { User, Building2, Check } from 'lucide-react';
+import { User, Building2, Check, ArrowLeft } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/LogoIcon';
 import { WizardProgress } from '@/components/auth/WizardProgress';
 
@@ -97,9 +97,10 @@ export default function AuthChoicePage() {
               <button
                 type="button"
                 onClick={() => router.push('/')}
-                className="px-4 py-2 text-sm font-medium text-[#6B7280] dark:text-[#CBD5E1] hover:text-[#3D6485] transition-colors"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[#D6DEE7] dark:border-[#334155] text-[#6B7280] dark:text-[#CBD5E1] hover:border-[#3D6485] hover:text-[#3D6485] hover:bg-[#3D6485]/5 transition-colors shadow-soft"
               >
-                ← Accueil
+                <ArrowLeft className="h-4 w-4" />
+                Accueil
               </button>
 
               <button

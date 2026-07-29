@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Building2, ChevronRight } from 'lucide-react';
+import { Building2, ChevronRight, ArrowLeft  } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/LogoIcon';
 
 const TAILLE_OPTIONS = [
@@ -23,6 +23,9 @@ const TAILLE_OPTIONS = [
   },
 ];
 
+const APP_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_APP_SIGNUP_URL || 'https://app.financialhub.com/register';
+
 export default function AuthChoiceEntreprisePage() {
   const router = useRouter();
   const [selectedTaille, setSelectedTaille] = useState<string | null>(null);
@@ -33,7 +36,10 @@ export default function AuthChoiceEntreprisePage() {
 
   const handleNext = () => {
     if (!selectedTaille) return;
-    router.push(`/auth-choice/entreprise/infos?taille=${selectedTaille}`);
+    // Le formulaire complet (nom, RCCM, NIU, documents...) se trouve déjà
+    // dans l'application, à l'écran "S'inscrire". On y redirige directement
+    // en transmettant la taille choisie.
+    window.location.href = `${APP_SIGNUP_URL}?taille=${selectedTaille}`;
   };
 
   return (
@@ -98,9 +104,9 @@ export default function AuthChoiceEntreprisePage() {
 
             <div className="mt-6 p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#1F2937] border border-[#D6DEE7] dark:border-[#334155]">
               <p className="text-sm text-[#6B7280] dark:text-[#CBD5E1]">
-                <span className="font-medium text-[#111827] dark:text-[#F8FAFC]">Prochaine étape :</span>
+                <span className="font-medium text-[#111827] dark:text-[#F8FAFC]">Prochaine étape, dans l'application :</span>
                 <br />
-                Après avoir choisi la taille de votre entreprise, vous devrez fournir quelques informations :
+                Vous devrez fournir quelques informations pour créer votre compte :
               </p>
               <ul className="mt-2 text-xs text-[#6B7280] dark:text-[#CBD5E1] space-y-1 list-disc list-inside">
                 <li>Nom de l'entreprise</li>
@@ -111,13 +117,14 @@ export default function AuthChoiceEntreprisePage() {
             </div>
 
             {/* Boutons de navigation */}
-            <div className="mt-6 flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3 pt-6 border-t border-[#D6DEE7] dark:border-[#334155] mt-6">
               <button
                 type="button"
-                onClick={() => router.push('/')}
-                className="px-4 py-2 text-sm font-medium text-[#6B7280] dark:text-[#CBD5E1] hover:text-[#3D6485] transition-colors"
+                onClick={() => router.push('/auth-choice')}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[#D6DEE7] dark:border-[#334155] text-[#6B7280] dark:text-[#CBD5E1] hover:border-[#3D6485] hover:text-[#3D6485] hover:bg-[#3D6485]/5 transition-colors shadow-soft"
               >
-                ← Accueil
+                <ArrowLeft className="h-4 w-4" />
+                Précédent
               </button>
               <button
                 onClick={handleNext}
